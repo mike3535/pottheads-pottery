@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PottHeads Pottery</title>
+<meta name="description" content="Handmade, wheel-thrown pottery. Message to buy — local pickup or shipping.">
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, laid-back studio shop — friendly, unfussy
+   IDEA: a hand-lettered craft-fair stall sign over a shelf of pots
+   PICTURE: the round PottHeads badge sitting on a drawn wooden shelf
+   COLOUR and TYPE: olive green dominant, parchment support, clay accent; Shrikhand + Karla
+   LAYOUT: olive hero band, parchment shop grid, olive how-to band, contact column */
+:root{color-scheme:light dark;
+--olive:light-dark(#4d5a24,#2c3414);--olive-2:light-dark(#3c471b,#222812);
+--paper:light-dark(#f4ead1,#1c1d15);--card:light-dark(#fbf5e4,#26271d);
+--ink:light-dark(#2b2a1c,#efe6cc);--soft:light-dark(#6a664d,#bdb597);
+--clay:light-dark(#b86a3c,#e0955f);--line:light-dark(#dccfa9,#3a3b2c);--onolive:#f4ead1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h2{font-size:clamp(32px,5vw,46px);color:var(--olive)}
+:root[data-theme=dark] h2{color:var(--clay)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:var(--clay)}}
+a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid transparent;font:700 16px Karla,sans-serif;text-decoration:none;cursor:pointer;background:var(--clay);color:#fff8ec;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;border-color:currentColor;color:inherit}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--olive-2);color:var(--onolive)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:8px max(5vw,16px);flex-wrap:wrap}
+nav .brand{display:flex;align-items:center;gap:10px;font-family:Shrikhand,serif;font-size:22px;text-decoration:none;margin-right:auto}
+nav .brand img{width:42px;height:42px}
+nav .links{display:flex;gap:4px;flex-wrap:wrap}
+nav .links a{padding:10px 12px;text-decoration:none;font-weight:500;border-radius:8px}
+nav .links a:hover{background:rgba(255,255,255,.1)}
+
+/* hero */
+.hero{background:var(--olive);color:var(--onolive);position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6.4vw,72px);color:var(--onolive)}
+.hero p{font-size:19px;max-width:32em;opacity:.92}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.stage{position:relative;display:grid;place-items:center;padding-bottom:40px}
+.stage img{width:min(100%,440px);aspect-ratio:1;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35));animation:bob 6s ease-in-out infinite;position:relative;z-index:1}
+.stage svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(110%,520px);height:auto}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+
+/* shop */
+.shop-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:500 15px Karla,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:var(--onolive)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:22px}
+.pot{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pot .ph{aspect-ratio:4/5;background:linear-gradient(180deg,#e7dbb8,#d6c595);position:relative;display:grid;place-items:center}
+.pot .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.pot .ph svg{width:62%;height:auto}
+.pot .tag{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--paper);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
+.pot.sold .ph{filter:grayscale(.7) opacity(.7)}
+.pot .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pot h3{font-family:Karla,sans-serif;font-weight:700;font-size:19px;margin:0;line-height:1.25}
+.pot .meta{display:flex;justify-content:space-between;gap:8px;color:var(--soft);font-size:15px}
+.pot .price{font-weight:700;color:var(--ink);white-space:nowrap}
+.pot p{margin:0;font-size:15px;color:var(--soft)}
+.pot .btn{margin-top:auto;align-self:flex-start;min-height:44px;font-size:15px}
+.pot .btn[disabled]{background:var(--line);color:var(--soft);cursor:default;transform:none}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about .pic{aspect-ratio:1;border-radius:50%;background:var(--olive);display:grid;place-items:center;max-width:380px;width:100%;justify-self:center}
+.about .pic svg{width:70%}
+
+/* how */
+.how{background:var(--olive);color:var(--onolive)}
+.how h2{color:var(--onolive)!important}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;margin-top:20px}
+.step{border-top:2px solid rgba(244,234,209,.35);padding-top:16px}
+.step h3{font-family:Karla,sans-serif;font-weight:700;font-size:20px}
+.step p{margin:0;opacity:.9}
+
+/* contact */
+.contact .wrap{max-width:680px}
+form{display:grid;gap:16px;margin-top:20px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font:16px Karla,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--olive);outline:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.hp{position:absolute;left:-9999px}
+.result{display:none;background:var(--card);border:2px solid var(--olive);border-radius:16px;padding:18px 20px}
+.result.show{display:block}
+.result pre{white-space:pre-wrap;font:15px/1.5 Karla,sans-serif;background:var(--paper);padding:12px;border-radius:10px;margin:10px 0}
+.direct{margin-top:22px;color:var(--soft)}
+footer{background:var(--olive-2);color:var(--onolive);text-align:center;padding:28px 16px;font-size:15px}
+
+@media(max-width:760px){
+ .hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}
+ .stage{order:-1}.stage img{width:min(72%,320px)}
+ .row{grid-template-columns:minmax(0,1fr)}
+ nav .links a{padding:8px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="wrap">
+  <a class="brand" href="#top"><img src="logo.webp" alt="">PottHeads</a>
+  <div class="links"><a href="#shop">Shop</a><a href="#about">About</a><a href="#how">How to buy</a><a href="#contact">Contact</a></div>
+ </div>
+</nav>
+
+<header class="hero band" id="top">
+ <div class="wrap">
+  <div>
+   <h1>Handmade pots, thrown one at a time.</h1>
+   <p>Every piece from PottHeads Pottery is shaped on the wheel, trimmed, glazed and fired by hand — so no two are alike. See something you like? Send a message and it's yours.</p>
+   <div class="cta"><a class="btn" href="#shop">See the pots</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+  </div>
+  <div class="stage">
+   <img src="logo.webp" alt="PottHeads Pottery logo" width="440" height="440">
+   <svg viewBox="0 0 520 70" aria-hidden="true">
+    <rect x="10" y="8" width="500" height="26" rx="6" fill="#a7784a"/>
+    <rect x="10" y="8" width="500" height="6" rx="3" fill="#c69866"/>
+    <rect x="40" y="34" width="16" height="34" fill="#7c5532"/><rect x="464" y="34" width="16" height="34" fill="#7c5532"/>
+    <ellipse cx="260" cy="60" rx="240" ry="8" fill="#000" opacity=".15"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="shop">
+ <div class="wrap">
+  <div class="shop-head">
+   <h2>The shop</h2>
+   <div class="filters" role="group" aria-label="Filter pots">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="available" aria-pressed="false">Available</button>
+    <button type="button" data-f="sold" aria-pressed="false">Sold</button>
+   </div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band about" id="about">
+ <div class="wrap">
+  <div class="pic" aria-hidden="true">
+   <svg viewBox="0 0 200 200"><ellipse cx="100" cy="168" rx="70" ry="12" fill="#2c3414" opacity=".5"/><ellipse cx="100" cy="150" rx="78" ry="16" fill="#a7784a"/><ellipse cx="100" cy="146" rx="78" ry="16" fill="#c69866"/><path d="M70 60 Q62 70 66 82 Q48 108 62 132 Q74 148 100 148 Q126 148 138 132 Q152 108 134 82 Q138 70 130 60 Z" fill="#e3bf86"/><path d="M70 60 Q62 70 66 82 Q48 108 62 132 Q74 148 100 148 L100 60 Z" fill="#000" opacity=".08"/><ellipse cx="100" cy="60" rx="30" ry="7" fill="#9c6b3c"/></svg>
+  </div>
+  <div>
+   <h2>About the maker</h2>
+   <p>PottHeads Pottery is a one-person studio. Each pot starts as a lump of clay on the wheel and goes through throwing, trimming, drying, a bisque firing, glazing and a final firing before it's ready — a process that takes a couple of weeks from start to finish.</p>
+   <p>The pieces are made to be used: planters, mugs, bowls and vases for everyday life. Small batches mean the shop changes often, so check back for new work.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band how" id="how">
+ <div class="wrap">
+  <h2>How to buy</h2>
+  <div class="steps">
+   <div class="step"><h3>1. Pick a pot</h3><p>Every piece is one of a kind. Tap “Ask about this pot” on the one you like.</p></div>
+   <div class="step"><h3>2. Send a message</h3><p>Tell us whether you'd like local pickup or shipping. You'll get a reply with the total and how to pay.</p></div>
+   <div class="step"><h3>3. Pickup or shipping</h3><p>Pick it up locally for free, or have it carefully packed and shipped to your door — shipping is quoted by size and location.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band contact" id="contact">
+ <div class="wrap">
+  <h2>Get in touch</h2>
+  <p>Ask about a pot, request something custom, or just say hi.</p>
+  <form id="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="company">
+   <input type="hidden" name="form-name" value="contact">
+   <label class="hp">Company <input name="company" tabindex="-1" autocomplete="off"></label>
+   <div class="row">
+    <label>Your name <input id="f-name" name="name" required autocomplete="name"></label>
+    <label>Your email <input id="f-email" name="email" type="email" required autocomplete="email"></label>
+   </div>
+   <div class="row">
+    <label>Which pot? <select id="f-pot" name="pot"></select></label>
+    <label>Pickup or shipping? <select id="f-ship" name="delivery"><option>Local pickup</option><option>Shipping</option><option>Not sure yet</option></select></label>
+   </div>
+   <label>Message <textarea id="f-msg" name="message" required placeholder="Hi! I'm interested in…"></textarea></label>
+   <button class="btn" type="submit" style="justify-self:start">Send message</button>
+  </form>
+  <div class="result" id="result" role="status" aria-live="polite"></div>
+  <p class="direct">Or email directly: <a id="mail-link" href="#"></a></p>
+ </div>
+</section>
+
+<footer>© <span id="yr"></span> PottHeads Pottery · Handmade in small batches</footer>
+
+<script src="pots.js"></script>
+<script>
+{
+/* Contact email lives here. The pot list lives in pots.js */
+const CONTACT_EMAIL = "Rizza.nicholas7@gmail.com";
+const POTS = window.POTS || [];
+/* ======== END EDIT ======== */
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const glazes = ["#7c8a45","#b86a3c","#d9b47a","#8a5a3b","#e8dcc0","#5f6b3a"];
+const shapes = {
+ vase:'<path d="M42 20 L58 20 L57 34 Q80 52 74 88 Q70 112 50 112 Q30 112 26 88 Q20 52 43 34 Z"/>',
+ planter:'<path d="M16 46 L84 46 L76 108 Q74 114 66 114 L34 114 Q26 114 24 108 Z"/><rect x="12" y="38" width="76" height="12" rx="4"/>',
+ mug:'<path d="M20 40 L70 40 L68 106 Q67 112 60 112 L30 112 Q23 112 22 106 Z"/><path d="M69 54 Q90 54 89 74 Q88 94 68 92" fill="none" stroke-width="8"/>',
+ bowl:'<path d="M6 58 L94 58 Q92 94 64 104 L36 104 Q8 94 6 58 Z"/>'
+};
+const draw = (p,i) => {
+ const c = glazes[i % glazes.length], s = shapes[p.type] || shapes.vase;
+ return `<svg viewBox="0 0 100 124" aria-hidden="true"><ellipse cx="50" cy="116" rx="38" ry="5" fill="#000" opacity=".12"/><g fill="${c}" stroke="${c}">${s}</g><g fill="#000" opacity=".1" stroke="none">${s}</g></svg>`;
+};
+
+const grid = document.getElementById('grid');
+let filter = 'all';
+function render(){
+ grid.innerHTML = POTS.map((p,i)=>({p,i}))
+  .filter(({p}) => filter==='all' || (filter==='sold' ? p.sold : !p.sold))
+  .map(({p,i}) => `<article class="pot${p.sold?' sold':''}">
+   <div class="ph">${p.photo ? `<img src="${esc(p.photo)}" alt="${esc(p.name)}" loading="lazy">` : draw(p,i)}${p.sold?'<span class="tag">Sold</span>':''}</div>
+   <div class="body">
+    <h3>${esc(p.name)}</h3>
+    <div class="meta"><span>${esc(p.size||"Handmade")}</span><span class="price">$${esc(p.price)}</span></div>
+    <p>${esc(p.desc)}</p>
+    ${p.sold ? '<button class="btn" disabled>Sold</button>' : `<button class="btn" type="button" data-ask="${i}">Ask about this pot</button>`}
+   </div></article>`).join('') || '<p>Nothing here right now.</p>';
+}
+render();
+
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+ filter = b.dataset.f;
+ document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x===b));
+ render();
+}));
+
+const potSel = document.getElementById('f-pot');
+potSel.innerHTML = '<option>General question</option>' + POTS.filter(p=>!p.sold).map(p=>`<option>${esc(p.name)}</option>`).join('');
+
+grid.addEventListener('click', e => {
+ const b = e.target.closest('[data-ask]'); if(!b) return;
+ const p = POTS[+b.dataset.ask];
+ potSel.value = p.name;
+ const m = document.getElementById('f-msg');
+ if(!m.value) m.value = `Hi! I'm interested in the ${p.name} ($${p.price}). Is it still available?`;
+ document.getElementById('contact').scrollIntoView();
+ setTimeout(()=>document.getElementById('f-name').focus({preventScroll:true}), 400);
+});
+
+const mail = document.getElementById('mail-link');
+mail.href = 'mailto:' + CONTACT_EMAIL; mail.textContent = CONTACT_EMAIL;
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* On Netlify the form is delivered by Netlify Forms (free tier). Anywhere else it falls back to an email draft. */
+const ON_NETLIFY = /(\.netlify\.app|pottheadspottery\.com)$/.test(location.hostname);
+const form = document.getElementById('form'), result = document.getElementById('result');
+form.addEventListener('submit', async e => {
+ e.preventDefault();
+ const fd = new FormData(form);
+ if (ON_NETLIFY) {
+  try {
+   const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(fd).toString()});
+   if (!r.ok) throw 0;
+   form.reset();
+   result.innerHTML = '<strong>Thanks! Your message was sent.</strong> You\'ll hear back by email soon.';
+   result.classList.add('show'); return;
+  } catch { /* fall through to email */ }
+ }
+ const body = `Name: ${fd.get('name')}\nEmail: ${fd.get('email')}\nPot: ${fd.get('pot')}\nDelivery: ${fd.get('delivery')}\n\n${fd.get('message')}`;
+ const subject = `PottHeads Pottery: ${fd.get('pot')}`;
+ const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+ result.innerHTML = `<strong>Almost there — send this to ${esc(CONTACT_EMAIL)}:</strong><pre>${esc(body)}</pre>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${esc(href)}">Open in email app</a><button class="btn ghost" type="button" id="copy">Copy message</button></div>`;
+ result.classList.add('show');
+ document.getElementById('copy').addEventListener('click', async ev => {
+  try { await navigator.clipboard.writeText(body); ev.target.textContent = 'Copied'; } catch { ev.target.textContent = 'Select and copy above'; }
+ });
+});
+}
+</script>
+</body>
+</html>
