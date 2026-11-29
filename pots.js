@@ -9,7 +9,7 @@
 window.POTS = [
  {name:"Olive Speckle Mug", type:"mug", size:"", price:10, desc:"Speckled olive glaze over a raw clay foot, with a comfy handle.", photo:"photos/pot1.jpg", sold:false},
  {name:"Blue Speckle Pitcher", type:"vase", size:"", price:10, desc:"Little pouring jug in a speckled blue glaze — great as a creamer.", photo:"photos/IMG_1077.png", sold:false},
- {name:"Blue & Olive Bowl", type:"bowl", size:"", price:10, desc:"Small bowl with a blue rim fading into olive green.", photo:"photos/pot3.jpg", sold:false},
+ {name:"Blue & Olive Bowl", type:"bowl", size:"", price:10, desc:"Small bowl with a blue rim fading into olive green.", photo:"photos/pot3.jpg", sold:true},
  {name:"Cobalt Belly Pot", type:"vase", size:"", price:20, desc:"Rounded form in a deep cobalt blue glaze.", photo:"photos/pot4.jpg", sold:false},
  {name:"Honey Speckle Pot", type:"bowl", size:"", price:10, desc:"Squat, speckled pot in a warm honey-tan glaze.", photo:"photos/pot5.jpg", sold:false},
 ];
