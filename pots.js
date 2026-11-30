@@ -13,3 +13,4 @@ window.POTS = [
  {name:"Cobalt Belly Pot", type:"vase", size:"", price:20, desc:"Rounded form in a deep cobalt blue glaze.", photo:"photos/pot4.jpg", sold:false},
  {name:"Honey Speckle Pot", type:"bowl", size:"", price:10, desc:"Squat, speckled pot in a warm honey-tan glaze.", photo:"photos/pot5.jpg", sold:false},
 ];
+ 
