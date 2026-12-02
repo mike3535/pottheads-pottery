@@ -53,7 +53,7 @@ nav .links a:hover{background:rgba(255,255,255,.1)}
 .hero p{font-size:19px;max-width:32em;opacity:.92}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
 .stage{position:relative;display:grid;place-items:center;padding-bottom:40px}
-.stage img{width:min(100%,440px);aspect-ratio:1;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35));animation:bob 6s ease-in-out infinite;position:relative;z-index:1}
+.stage img{width:min(100%,440px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(0,0,0,.35));animation:bob 6s ease-in-out infinite;position:relative;z-index:1}
 .stage svg{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(110%,520px);height:auto}
 @keyframes bob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
 
@@ -104,6 +104,24 @@ input:focus,select:focus,textarea:focus{border-color:var(--olive);outline:none}
 .result.show{display:block}
 .result pre{white-space:pre-wrap;font:15px/1.5 Karla,sans-serif;background:var(--paper);padding:12px;border-radius:10px;margin:10px 0}
 .direct{margin-top:22px;color:var(--soft)}
+
+/* custom orders */
+.custom{background:var(--card);border-block:1px solid var(--line)}
+.custom .wrap{max-width:820px}
+.custom-head p{max-width:40em}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px}
+legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:block;position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--paper);font:500 15px Karla,sans-serif;cursor:pointer}
+.chip span i{width:16px;height:16px;border-radius:50%;display:inline-block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.chip input:checked+span{border-color:var(--olive);background:var(--olive);color:var(--onolive)}
+.chip input:checked+span i{box-shadow:0 0 0 2px var(--onolive)}
+.chip input:focus-visible+span{outline:3px solid var(--clay);outline-offset:2px}
+.hint{font-weight:400;font-size:14px;color:var(--soft)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.row3{grid-template-columns:minmax(0,1fr)}}
 footer{background:var(--olive-2);color:var(--onolive);text-align:center;padding:28px 16px;font-size:15px}
 
 @media(max-width:760px){
@@ -119,7 +137,7 @@ footer{background:var(--olive-2);color:var(--onolive);text-align:center;padding:
 <nav>
  <div class="wrap">
   <a class="brand" href="#top"><img src="logo.webp" alt="">PottHeads</a>
-  <div class="links"><a href="#shop">Shop</a><a href="#about">About</a><a href="#how">How to buy</a><a href="#contact">Contact</a></div>
+  <div class="links"><a href="#shop">Shop</a><a href="#about">About</a><a href="#how">How to buy</a><a href="#custom">Custom orders</a><a href="#contact">Contact</a></div>
  </div>
 </nav>
 
@@ -180,11 +198,57 @@ footer{background:var(--olive-2);color:var(--onolive);text-align:center;padding:
  </div>
 </section>
 
+<section class="band custom" id="custom">
+ <div class="wrap">
+  <div class="custom-head">
+   <div>
+    <h2>Custom orders</h2>
+    <p>Want a matching set of mugs, a planter sized for a specific plant, or a piece in your favorite glaze? Tell us what you have in mind and you'll get a reply with a price and timeline — no commitment until you say yes.</p>
+   </div>
+  </div>
+  <form class="xform" name="custom-order" method="POST" data-netlify="true" netlify-honeypot="company" data-kind="custom">
+   <input type="hidden" name="form-name" value="custom-order">
+   <label class="hp">Company <input name="company" tabindex="-1" autocomplete="off"></label>
+
+   <fieldset>
+    <legend>What would you like?</legend>
+    <div class="chips">
+     <label class="chip"><input type="radio" name="piece" value="Mug" required><span>Mug</span></label>
+     <label class="chip"><input type="radio" name="piece" value="Bowl"><span>Bowl</span></label>
+     <label class="chip"><input type="radio" name="piece" value="Vase"><span>Vase</span></label>
+     <label class="chip"><input type="radio" name="piece" value="Planter"><span>Planter</span></label>
+     <label class="chip"><input type="radio" name="piece" value="Pitcher"><span>Pitcher</span></label>
+     <label class="chip"><input type="radio" name="piece" value="Set"><span>A set</span></label>
+     <label class="chip"><input type="radio" name="piece" value="Something else"><span>Something else</span></label>
+    </div>
+   </fieldset>
+
+
+   <div class="row3">
+    <label>How many? <input name="quantity" type="number" min="1" max="50" value="1" inputmode="numeric"></label>
+    <label>Budget <select name="budget"><option>Under $25</option><option selected>$25–$50</option><option>$50–$100</option><option>$100+</option><option>Not sure</option></select></label>
+    <label>Needed by <select name="timeline"><option selected>No rush</option><option>Within a month</option><option>For a specific date (add below)</option></select></label>
+   </div>
+
+   <label>Describe your idea <span class="hint">Include any colors you'd like — or say “maker's choice” and let him pick.</span><textarea name="details" required placeholder="Size, shape, what it's for, colors you'd like (or “maker's choice”)… anything that helps."></textarea></label>
+
+   <div class="row">
+    <label>Your name <input name="name" required autocomplete="name"></label>
+    <label>Your email <input name="email" type="email" required autocomplete="email"></label>
+   </div>
+   <label>Pickup or shipping? <select name="delivery"><option>Local pickup</option><option>Shipping</option><option>Not sure yet</option></select></label>
+
+   <button class="btn" type="submit" style="justify-self:start">Send request</button>
+   <div class="result" role="status" aria-live="polite"></div>
+  </form>
+ </div>
+</section>
+
 <section class="band contact" id="contact">
  <div class="wrap">
   <h2>Get in touch</h2>
   <p>Ask about a pot, request something custom, or just say hi.</p>
-  <form id="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="company">
+  <form id="form" class="xform" data-kind="contact" name="contact" method="POST" data-netlify="true" netlify-honeypot="company">
    <input type="hidden" name="form-name" value="contact">
    <label class="hp">Company <input name="company" tabindex="-1" autocomplete="off"></label>
    <div class="row">
@@ -197,8 +261,8 @@ footer{background:var(--olive-2);color:var(--onolive);text-align:center;padding:
    </div>
    <label>Message <textarea id="f-msg" name="message" required placeholder="Hi! I'm interested in…"></textarea></label>
    <button class="btn" type="submit" style="justify-self:start">Send message</button>
+   <div class="result" id="result" role="status" aria-live="polite"></div>
   </form>
-  <div class="result" id="result" role="status" aria-live="polite"></div>
   <p class="direct">Or email directly: <a id="mail-link" href="#"></a></p>
  </div>
 </section>
@@ -267,27 +331,31 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
 /* On Netlify the form is delivered by Netlify Forms (free tier). Anywhere else it falls back to an email draft. */
 const ON_NETLIFY = /(\.netlify\.app|pottheadspottery\.com)$/.test(location.hostname);
-const form = document.getElementById('form'), result = document.getElementById('result');
-form.addEventListener('submit', async e => {
- e.preventDefault();
- const fd = new FormData(form);
- if (ON_NETLIFY) {
-  try {
-   const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(fd).toString()});
-   if (!r.ok) throw 0;
-   form.reset();
-   result.innerHTML = '<strong>Thanks! Your message was sent.</strong> You\'ll hear back by email soon.';
-   result.classList.add('show'); return;
-  } catch { /* fall through to email */ }
- }
- const body = `Name: ${fd.get('name')}\nEmail: ${fd.get('email')}\nPot: ${fd.get('pot')}\nDelivery: ${fd.get('delivery')}\n\n${fd.get('message')}`;
- const subject = `PottHeads Pottery: ${fd.get('pot')}`;
- const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
- result.innerHTML = `<strong>Almost there — send this to ${esc(CONTACT_EMAIL)}:</strong><pre>${esc(body)}</pre>
-  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${esc(href)}">Open in email app</a><button class="btn ghost" type="button" id="copy">Copy message</button></div>`;
- result.classList.add('show');
- document.getElementById('copy').addEventListener('click', async ev => {
-  try { await navigator.clipboard.writeText(body); ev.target.textContent = 'Copied'; } catch { ev.target.textContent = 'Select and copy above'; }
+const LABELS = {contact:['name','email','pot','delivery','message'], custom:['piece','quantity','budget','timeline','name','email','delivery','details']};
+document.querySelectorAll('form.xform').forEach(form => {
+ const result = form.querySelector('.result'), kind = form.dataset.kind;
+ form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const fd = new FormData(form);
+  if (ON_NETLIFY) {
+   try {
+    const r = await fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(fd).toString()});
+    if (!r.ok) throw 0;
+    form.reset();
+    result.innerHTML = kind==='custom' ? '<strong>Thanks! Your request was sent.</strong> You\'ll get a reply with a price and timeline.' : '<strong>Thanks! Your message was sent.</strong> You\'ll hear back by email soon.';
+    result.classList.add('show'); return;
+   } catch { /* fall through to email */ }
+  }
+  const cap = k => k[0].toUpperCase()+k.slice(1);
+  const body = LABELS[kind].map(k => k==='message'||k==='details' ? `\n${fd.get(k)||''}` : `${cap(k)}: ${fd.get(k)||''}`).join('\n');
+  const subject = kind==='custom' ? `PottHeads Pottery custom order: ${fd.get('piece')||''}` : `PottHeads Pottery: ${fd.get('pot')}`;
+  const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  result.innerHTML = `<strong>Almost there — send this to ${esc(CONTACT_EMAIL)}:</strong><pre>${esc(body)}</pre>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="${esc(href)}">Open in email app</a><button class="btn ghost" type="button" data-copy>Copy message</button></div>`;
+  result.classList.add('show');
+  result.querySelector('[data-copy]').addEventListener('click', async ev => {
+   try { await navigator.clipboard.writeText(body); ev.target.textContent = 'Copied'; } catch { ev.target.textContent = 'Select and copy above'; }
+  });
  });
 });
 }
